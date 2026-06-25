@@ -1,6 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit';
 const initialState = {
-    tasks: [],
+    items: [],
 
 };
 const taskSlice = createSlice(
@@ -9,7 +9,7 @@ const taskSlice = createSlice(
         initialState,
         reducers: {
             addTask: (state, action) => {
-                state.tasks.push({
+                state.items.push({
                     id: Date.now(),
                     title: action.payload,
                     completed: false
