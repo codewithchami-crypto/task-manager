@@ -19,10 +19,16 @@ const taskSlice = createSlice(
                 state.items = state.items.filter(
                     (todo) => todo.id !== action.payload
                 );
+            },
+            toggleTask: (state, action) => {
+                const todo = state.items.find((item) => item.id === action.payload);
+                if (todo) {
+                    todo.completed = !todo.completed;
+                }
             }
         },
     }
 );
-export const { addTask, deleteTask } = taskSlice.actions;
+export const { addTask, deleteTask, toggleTask } = taskSlice.actions;
 export default taskSlice.reducer;
 

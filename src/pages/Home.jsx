@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { addTask, deleteTask } from "../features/tasks/taskSlice";
+import { addTask, deleteTask, toggleTask } from "../features/tasks/taskSlice";
 
 export const Home = () => {
     const todoItems = useSelector((state) => state.todos.items);
@@ -18,11 +18,20 @@ export const Home = () => {
         <>
             <div className="">
                 {todoItems.map((todo) => (
-                    <div className="flex items-center justify-between p-4 border-b border-gray-300">
-                        <span>{todo.title}</span>
+                    <div key={todo.id}
+                        className={`flex items-center justify-between p-4 border-b border-gray-300 ${todo.completed
+                            ? "bg-gray-100"
+                            : "bg-white"
+                            }`}
+                    >
+
+                        <span>{todo.completed && <span>&#9989;</span>} {todo.title}</span>
                         <button
                             className="bg-red-600 text-white py-2 px-4"
                             onClick={() => dispatch(deleteTask(todo.id))}>Delete</button>
+                        <button
+                            className="bg-green-500 text-white px-3 py-1 rounded mr-2"
+                            onClick={() => dispatch(toggleTask(todo.id))}>Complete</button>
                     </div>
                 ))
                 }
