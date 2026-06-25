@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { addTask } from "../features/tasks/taskSlice";
+import { addTask, deleteTask } from "../features/tasks/taskSlice";
 
 export const Home = () => {
     const todoItems = useSelector((state) => state.todos.items);
@@ -16,9 +16,14 @@ export const Home = () => {
     }
     return (
         <>
-            <div className="p-4">
+            <div className="">
                 {todoItems.map((todo) => (
-                    <div key={todo.id}>{todo.title}</div>
+                    <div className="flex items-center justify-between p-4 border-b border-gray-300">
+                        <span>{todo.title}</span>
+                        <button
+                            className="bg-red-600 text-white py-2 px-4"
+                            onClick={() => dispatch(deleteTask(todo.id))}>Delete</button>
+                    </div>
                 ))
                 }
             </div>

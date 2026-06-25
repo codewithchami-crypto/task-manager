@@ -4,7 +4,7 @@ function App() {
 
   return (
     <>
-      <div className="min-h-screen bg-slate-900 text-yellow-400 p-8">
+      <div className="p-4 max-w-6xl mx-auto">
         <h1 className="text-4xl font-bold">
           Task Manager</h1>
         <Home />
